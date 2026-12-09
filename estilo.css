@@ -1,0 +1,279 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #1d120b;
+  color: #f5e6c8;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+
+h1 {
+  margin: 4px 0 12px;
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffcf7a;
+  text-shadow: 3px 3px 0 #6b2f22;
+}
+
+/* ---------- CENA ---------- */
+.cena {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 9 / 5;
+  border: 6px solid #5e3519;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px #000a;
+}
+.cenario { width: 100%; height: 100%; display: block; }
+
+/* partes do boneco aparecem a cada erro */
+.parte { opacity: 0; transition: opacity 0.4s; }
+.parte.visivel { opacity: 1; }
+
+/* derrota: o boneco balança na corda */
+#boneco { transform-origin: 455px 78px; }
+.cena.perdeu #boneco { animation: balanca-corda 2s ease-in-out infinite; }
+@keyframes balanca-corda {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+/* padre mexe quando fala */
+#padre { transform-origin: 600px 300px; }
+#padre.falando { animation: fala 0.5s ease-in-out 2; }
+@keyframes fala {
+  50% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+/* balão de fala do padre */
+.fala {
+  position: absolute;
+  top: 5%;
+  right: 3%;
+  width: 32%;
+  padding: 10px 14px;
+  background: #fff8e7;
+  color: #2a1a0e;
+  border: 3px solid #3b2414;
+  border-radius: 14px;
+  font-size: clamp(0.7rem, 1.6vw, 1rem);
+  line-height: 1.3;
+  box-shadow: 3px 3px 0 #3b2414;
+}
+.fala::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  bottom: -14px;
+  border: 12px solid transparent;
+  border-top-color: #3b2414;
+  border-bottom: 0;
+}
+
+/* ---------- PLATEIA ---------- */
+.multidao { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; }
+.multidao.fundo  { height: 30%; bottom: 7%; filter: brightness(0.6); }
+.multidao.frente { height: 30%; }
+
+.pessoa {
+  position: absolute;
+  bottom: -8%;
+  width: 6.5%;
+  height: 100%;
+  transform-origin: bottom center;
+  animation: respira 3s ease-in-out infinite;
+  animation-delay: var(--atraso);
+}
+@keyframes respira { 50% { transform: translateY(-2%); } }
+
+.cabeca {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--pele);
+}
+.chapeu {
+  position: absolute;
+  top: 16%;
+  left: 5%;
+  width: 90%;
+  height: 6%;
+  border-radius: 50%;
+  background: var(--chapeu);
+}
+.chapeu::before {
+  content: "";
+  position: absolute;
+  bottom: 60%;
+  left: 25%;
+  width: 50%;
+  height: 220%;
+  border-radius: 30% 30% 10% 10%;
+  background: var(--chapeu);
+}
+.corpo {
+  position: absolute;
+  top: 46%;
+  left: 14%;
+  width: 72%;
+  height: 60%;
+  border-radius: 40% 40% 0 0;
+  background: var(--cor);
+}
+.braco {
+  position: absolute;
+  top: 50%;
+  width: 16%;
+  height: 34%;
+  border-radius: 8px;
+  background: var(--cor);
+  filter: brightness(0.8);
+  transform-origin: top center;
+}
+.braco.e { left: 4%;  transform: rotate(14deg); }
+.braco.d { right: 4%; transform: rotate(-14deg); }
+
+/* ERROU → plateia aplaude (pula e bate palma acima da cabeça) */
+.multidao.aplaude .pessoa { animation: pula 0.3s ease-in-out 6 alternate; animation-delay: var(--atraso2); }
+.multidao.aplaude .braco.e { animation: palma-e 0.18s linear 10 alternate; }
+.multidao.aplaude .braco.d { animation: palma-d 0.18s linear 10 alternate; }
+@keyframes pula { to { transform: translateY(-10%); } }
+@keyframes palma-e { from { transform: rotate(150deg); } to { transform: rotate(172deg); } }
+@keyframes palma-d { from { transform: rotate(-150deg); } to { transform: rotate(-172deg); } }
+
+/* ACERTOU → plateia vaia (sacode de raiva) */
+.multidao.vaia .pessoa { animation: sacode 0.12s linear 10 alternate; animation-delay: var(--atraso2); }
+@keyframes sacode {
+  from { transform: translateX(-4%) rotate(-3deg); }
+  to   { transform: translateX(4%) rotate(3deg); }
+}
+
+/* textos que sobem da plateia */
+.grito {
+  position: absolute;
+  bottom: 20%;
+  font-weight: bold;
+  font-size: clamp(0.8rem, 2.2vw, 1.4rem);
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: sobe 1.6s ease-out forwards;
+}
+.grito.vaia { color: #ffb3a7; }
+@keyframes sobe {
+  from { transform: translateY(0) scale(0.8); opacity: 1; }
+  to   { transform: translateY(-160%) scale(1.15); opacity: 0; }
+}
+
+/* ---------- PAINEL ---------- */
+.painel {
+  width: 100%;
+  max-width: 960px;
+  margin-top: 14px;
+  padding: 16px;
+  background: #3b2414;
+  border: 4px solid #5e3519;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.categoria {
+  padding: 4px 14px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2a1a0e;
+  background: #ffcf7a;
+  border-radius: 999px;
+}
+
+.palavra { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.letra {
+  width: clamp(28px, 5vw, 44px);
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  font-weight: bold;
+  color: #2a1a0e;
+  background: #f5e6c8;
+  border-radius: 4px;
+  box-shadow: inset 0 -4px 0 #c9a46b;
+}
+.letra.espaco { background: transparent; box-shadow: none; }
+.letra.revelada { animation: vira 0.35s ease-out; }
+@keyframes vira { from { transform: rotateY(90deg); } }
+
+.status { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; font-size: 1rem; }
+#erradas { color: #ff9e8a; letter-spacing: 0.15em; }
+
+.dicas { margin: 0; padding: 0; list-style: none; text-align: center; font-style: italic; color: #ffe2a8; }
+.dicas:empty { display: none; }
+.dicas li::before { content: "📜 "; }
+
+form { display: flex; gap: 8px; width: 100%; max-width: 520px; }
+input {
+  flex: 1;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  border: 3px solid #5e3519;
+  border-radius: 8px;
+  background: #fff8e7;
+  color: #2a1a0e;
+}
+input:focus { outline: 3px solid #ffcf7a; }
+
+button {
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: bold;
+  color: #2a1a0e;
+  background: #ffcf7a;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #b07a2c;
+  cursor: pointer;
+}
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #b07a2c; }
+button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.acoes { display: flex; gap: 10px; }
+.acoes button { background: #e9dcc0; box-shadow: 0 4px 0 #9c8a66; }
+
+/* ---------- FIM ---------- */
+.fim {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000b;
+}
+.fim.escondido { display: none; }
+.cartaz {
+  max-width: 440px;
+  padding: 28px;
+  text-align: center;
+  background: #f5e6c8;
+  color: #2a1a0e;
+  border: 6px double #5e3519;
+  border-radius: 6px;
+}
+.cartaz h2 { margin-top: 0; font-size: 2rem; letter-spacing: 0.1em; text-transform: uppercase; }

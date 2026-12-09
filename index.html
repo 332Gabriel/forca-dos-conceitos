@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forca dos Conceitos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Forca dos Conceitos</h1>
+
+  <!-- CENA: desenho em SVG + plateia e balões em HTML por cima -->
+  <div class="cena" id="cena">
+    <svg viewBox="0 0 900 500" class="cenario" aria-hidden="true">
+      <defs>
+        <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b1a3d"/>
+          <stop offset="0.55" stop-color="#c2563b"/>
+          <stop offset="1" stop-color="#f2a65a"/>
+        </linearGradient>
+        <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d39a5c"/>
+          <stop offset="1" stop-color="#9c6237"/>
+        </linearGradient>
+        <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a5530"/>
+          <stop offset="1" stop-color="#5e3519"/>
+        </linearGradient>
+      </defs>
+
+      <!-- céu, sol e montanhas -->
+      <rect width="900" height="500" fill="url(#ceu)"/>
+      <circle cx="720" cy="300" r="80" fill="#ffd27a" opacity="0.9"/>
+      <polygon points="0,330 40,270 130,268 160,330" fill="#6b2f22"/>
+      <polygon points="560,330 600,250 760,246 800,330" fill="#5a2a1e"/>
+      <polygon points="780,330 820,285 900,282 900,330" fill="#6b2f22"/>
+      <rect y="328" width="900" height="172" fill="url(#chao)"/>
+
+      <!-- cactos -->
+      <g fill="#3f6b3a">
+        <rect x="70" y="270" width="16" height="70" rx="8"/>
+        <rect x="52" y="290" width="12" height="30" rx="6"/>
+        <rect x="52" y="310" width="24" height="10" rx="5"/>
+        <rect x="90" y="282" width="12" height="26" rx="6"/>
+        <rect x="80" y="300" width="22" height="10" rx="5"/>
+        <rect x="820" y="285" width="14" height="58" rx="7"/>
+        <rect x="836" y="298" width="10" height="24" rx="5"/>
+        <rect x="826" y="314" width="20" height="9" rx="4"/>
+      </g>
+
+      <!-- palco -->
+      <rect x="230" y="300" width="460" height="22" fill="url(#madeira)"/>
+      <rect x="230" y="322" width="460" height="40" fill="#5e3519"/>
+      <g stroke="#3d220f" stroke-width="2">
+        <line x1="230" y1="300" x2="690" y2="300"/>
+        <line x1="290" y1="322" x2="290" y2="362"/>
+        <line x1="380" y1="322" x2="380" y2="362"/>
+        <line x1="470" y1="322" x2="470" y2="362"/>
+        <line x1="560" y1="322" x2="560" y2="362"/>
+        <line x1="650" y1="322" x2="650" y2="362"/>
+      </g>
+      <rect x="425" y="298" width="60" height="6" fill="#3d220f"/> <!-- alçapão -->
+
+      <!-- forca -->
+      <g fill="url(#madeira)" stroke="#3d220f" stroke-width="2">
+        <rect x="300" y="70" width="16" height="232"/>
+        <rect x="292" y="62" width="180" height="16"/>
+        <polygon points="316,120 316,104 360,78 376,78"/>
+      </g>
+      <line x1="455" y1="78" x2="455" y2="130" stroke="#d8b27a" stroke-width="4"/>
+
+      <!-- boneco: 6 partes, uma por erro -->
+      <g id="boneco" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none">
+        <circle class="parte" cx="455" cy="148" r="18"/>
+        <line class="parte" x1="455" y1="166" x2="455" y2="230"/>
+        <line class="parte" x1="455" y1="182" x2="428" y2="214"/>
+        <line class="parte" x1="455" y1="182" x2="482" y2="214"/>
+        <line class="parte" x1="455" y1="230" x2="434" y2="280"/>
+        <line class="parte" x1="455" y1="230" x2="476" y2="280"/>
+      </g>
+
+      <!-- padre / juiz -->
+      <g id="padre">
+        <path d="M578 300 L584 222 Q600 210 616 222 L622 300 Z" fill="#1a1410"/>
+        <rect x="598" y="236" width="4" height="22" fill="#e9dcc0"/>
+        <rect x="591" y="243" width="18" height="4" fill="#e9dcc0"/>
+        <rect x="594" y="216" width="12" height="6" fill="#fff"/>
+        <circle cx="600" cy="204" r="13" fill="#e2b48c"/>
+        <ellipse cx="600" cy="193" rx="25" ry="4" fill="#111"/>
+        <rect x="588" y="177" width="24" height="16" rx="3" fill="#111"/>
+        <rect x="610" y="244" width="16" height="20" rx="2" fill="#5b1f1f"/>
+        <line x1="618" y1="247" x2="618" y2="261" stroke="#d4af37" stroke-width="2"/>
+      </g>
+    </svg>
+
+    <div class="fala" id="fala">Filho, adivinhe o conceito... ou vai pro laço.</div>
+    <div class="multidao fundo" id="multidaoFundo"></div>
+    <div class="multidao frente" id="multidaoFrente"></div>
+  </div>
+
+  <!-- PAINEL: palavra, status e controles -->
+  <div class="painel">
+    <div class="categoria" id="categoria"></div>
+    <div class="palavra" id="palavra"></div>
+    <div class="status">
+      <span id="erros"></span>
+      <span id="erradas"></span>
+    </div>
+    <ul class="dicas" id="dicas"></ul>
+    <form id="formulario" autocomplete="off">
+      <input id="entrada" maxlength="40" placeholder="Digite uma letra ou a palavra inteira" autofocus>
+      <button type="submit">Chutar</button>
+    </form>
+    <div class="acoes">
+      <button id="btnDica">📜 Pedir dica</button>
+      <button id="btnGratis">🎁 Letra grátis</button>
+    </div>
+  </div>
+
+  <!-- FIM DE PARTIDA -->
+  <div class="fim escondido" id="fim">
+    <div class="cartaz">
+      <h2 id="fimTitulo"></h2>
+      <p id="fimTexto"></p>
+      <button id="btnDeNovo">Jogar de novo</button>
+    </div>
+  </div>
+
+  <!-- A ordem importa: primeiro o motor, depois quem usa ele -->
+  <script src="palavras.js"></script>
+  <script src="motor.js"></script>
+  <script src="web.js"></script>
+</body>
+</html>
