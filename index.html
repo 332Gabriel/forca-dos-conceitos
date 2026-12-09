@@ -2,16 +2,18 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <title>Forca dos Conceitos</title>
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
   <h1>Forca dos Conceitos</h1>
 
-  <!-- CENA: desenho em SVG + plateia e balões em HTML por cima -->
+  <!-- CENA: desenho em SVG + plateia e balões em HTML por cima.
+       A "area-cena" ocupa o espaço que sobra; a cena cresce até caber nela. -->
+  <div class="area-cena">
   <div class="cena" id="cena">
-    <svg viewBox="0 0 900 500" class="cenario" aria-hidden="true">
+    <svg viewBox="0 0 900 500" class="cenario" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#2b1a3d"/>
@@ -96,6 +98,7 @@
     <div class="fala" id="fala">Filho, adivinhe o conceito... ou vai pro laço.</div>
     <div class="multidao fundo" id="multidaoFundo"></div>
     <div class="multidao frente" id="multidaoFrente"></div>
+  </div>
   </div>
 
   <!-- PAINEL: palavra, status e controles -->
